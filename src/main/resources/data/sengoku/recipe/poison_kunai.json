@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "sengoku:kunai"
+    },
+    {
+      "item": "minecraft:red_tulip"
+    },
+    {
+      "item": "minecraft:red_tulip"
+    },
+    {
+      "item": "minecraft:red_tulip"
+    }
+  ],
+  "result": {
+    "id": "sengoku:poison_kunai",
+    "count": 1
+  }
+}

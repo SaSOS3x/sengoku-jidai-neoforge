@@ -1,0 +1,13 @@
+﻿# Gradle / build / local run directories
+.gradle/
+build/
+run/
+run-client/
+run-server/
+out/
+*.log
+.idea/
+*.iml
+# OS
+.DS_Store
+Thumbs.db

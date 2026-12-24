@@ -1,0 +1,166 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 6000
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:underwater"
+      },
+      "probability": 0.005
+    },
+    "fog_color": 14998993,
+    "sky_color": 14008232,
+    "water_color": 2732442,
+    "water_fog_color": 1332810
+  },
+  "features": [
+    [
+	    "shioh:misc/deepslateboulders",
+      "shioh:terrain/end_terrain"
+    ],
+	  [
+	  "shioh:terrain/coral/cup_coral_patches",
+	  "shioh:terrain/coral/fire_coral_patches",
+	  "shioh:terrain/coral/bubble_coral_patches"
+	  ],
+    [],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+	  "shioh:terrain/ore_shikkui_big",
+      "minecraft:ore_copper_large"
+    ],
+    [
+      "shioh:terrain/spring_water_end"
+    ],
+    [
+      "minecraft:chorus_plant",
+      "shioh:foliage/trees/secondary/trees_pine",
+      "shioh:foliage/grass/grass_end",
+      "shioh:foliage/trees/ryugu/trees_sakura",
+      "minecraft:flower_cherry",
+      "minecraft:trees_flower_forest",
+      "shioh:misc/mossy_rocks",
+	  "shioh:misc/mossy_stone_pillars",
+      "shioh:foliage/trees/ryugu/mangrove_swamp_mangroves",
+      "shioh:terrain/ryugu_vegetation",
+	    "minecraft:flower_forest_flowers",
+      "minecraft:flower_plains",
+      "minecraft:patch_grass_plain",
+      "minecraft:patch_sugar_cane",
+      "shioh:terrain/coral/warm_ocean_vegetation",
+	  "minecraft:seagrass_warm",
+      "shioh:foliage/grass/seagrass_end",
+      "minecraft:sea_pickle",
+      "minecraft:seagrass_normal",
+      "minecraft:seagrass_simple",
+      "minecraft:kelp_cold"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {
+    "sengoku:ningyo": {
+      "charge": 1,
+      "energy_budget": 0.9
+    },
+    "sengoku:umi_nyobo": {
+      "charge": 0.7,
+      "energy_budget": 0.9
+    },
+    "minecraft:enderman": {
+      "charge": 0.7,
+      "energy_budget": 0.8
+    },
+    "minecraft:turtle": {
+      "charge": 0.7,
+      "energy_budget": 0.9
+    },
+    "sengoku:kamiike_hime": {
+      "charge": 1.7,
+      "energy_budget": 0.6
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "minecraft:turtle",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:armadillo",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 8
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:enderman",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "sengoku:ningyo",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "sengoku:kamiike_hime",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 5
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [	  
+	  {
+        "type": "sengoku:kamiike_hime",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+	]
+  },
+  "temperature": 0.5
+}

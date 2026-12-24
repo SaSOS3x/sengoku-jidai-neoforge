@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "sengoku:sake_barrel"
+    },
+    "R": {
+      "item": "sengoku:rice"
+    },
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "minecraft:campfire"
+    }
+  },
+  "pattern": [
+    "#R#",
+    "#X#",
+    "#C#"
+  ],
+  "result": {
+    "id": "sengoku:sake_brewery",
+    "count": 1
+  }
+}

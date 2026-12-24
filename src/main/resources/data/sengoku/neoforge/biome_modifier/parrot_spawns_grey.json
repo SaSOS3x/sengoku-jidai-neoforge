@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#minecraft:spawns_grey_birds",
+  "spawners": {
+    "type": "minecraft:parrot",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

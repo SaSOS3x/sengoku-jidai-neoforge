@@ -1,0 +1,63 @@
+{
+  "feature": {
+    "config": {
+      "features": [
+        {
+          "chance": 0.5,
+          "feature": "shioh:terrain/coral/cup_coral_patches"
+        },
+        {
+          "chance": 0.2,
+          "feature": "shioh:terrain/coral/horn_coral_patches"
+        }
+      ],
+      "default": {
+        "feature": "shioh:terrain/coral/fire_coral_patches",
+        "placement": []
+      }
+    },
+    "type": "minecraft:random_selector"
+  },
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 15
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 60
+        },
+        "min_inclusive": {
+          "absolute": -45
+        }
+      }
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "allowed_search_condition": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      },
+      "direction_of_search": "down",
+      "max_steps": 12,
+      "target_condition": {
+        "type": "minecraft:solid"
+      }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": 0,
+      "y_spread": 1
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
+

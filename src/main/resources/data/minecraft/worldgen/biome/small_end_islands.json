@@ -1,0 +1,223 @@
+{
+  "carvers": {},
+  "downfall": 0,
+  "effects": {
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2,
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 6000
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:underwater"
+      },
+      "probability": 0.005
+    },
+    "fog_color": 7167041,
+    "sky_color": 14008232,
+    "water_color": 2732442,
+    "water_fog_color": 467229
+  },
+  "features": [
+    [ 
+      "minecraft:end_island_decorated"
+    ],
+	[
+	  "shioh:terrain/coral/cup_coral_patches",
+	  "shioh:terrain/coral/fire_coral_patches",
+	  "shioh:terrain/coral/bubble_coral_patches",
+	  "shioh:terrain/coral/horn_coral_patches",
+	  "shioh:terrain/coral/tube_coral_patches"
+	],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+	    "shioh:terrain/ore_shikkui_big",
+      "minecraft:ore_copper_large"
+    ],
+    [
+      "shioh:terrain/spring_water_end"
+    ],
+    [
+      "minecraft:glow_lichen",
+	  "minecraft:patch_grass_normal",
+      "shioh:foliage/trees/ryugu/conifer_trees",
+      "shioh:foliage/trees/ryugu/trees_sakura",
+      "minecraft:flower_cherry",
+      "minecraft:trees_water",
+      "shioh:foliage/trees/secondary/trees_coral_giant",
+      "minecraft:patch_tall_grass_2",
+      "shioh:terrain/ryugu_vegetation",
+      "shioh:terrain/coral/patch_ceiling",
+      "shioh:terrain/coral/hanging_coral",
+      "minecraft:lush_caves_ceiling_vegetation",
+      "minecraft:cave_vines",
+      "shioh:foliage/bushes/lush_end_vegetation",
+      "minecraft:rooted_azalea_tree",
+      "minecraft:patch_sugar_cane",
+      "shioh:terrain/coral/warm_ocean_vegetation",
+	  "minecraft:seagrass_warm",
+      "shioh:foliage/grass/seagrass_end",
+      "minecraft:sea_pickle",
+      "minecraft:seagrass_normal",
+      "minecraft:seagrass_simple",
+      "minecraft:kelp_cold"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {
+    "sengoku:ningyo": {
+      "charge": 1,
+      "energy_budget": 0.9
+    },
+    "sengoku:kamiike_hime": {
+      "charge": 1,
+      "energy_budget": 0.9
+    },
+    "sengoku:umi_nyobo": {
+      "charge": 0.7,
+      "energy_budget": 0.9
+    },
+    "minecraft:enderman": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:pufferfish": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:tropical_fish": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:turtle": {
+      "charge": 0.7,
+      "energy_budget": 0.95
+    },
+    "minecraft:squid": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:glow_squid": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:dolphin": {
+      "charge": 0.7,
+      "energy_budget": 0.35
+    },
+    "minecraft:guardian": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "minecraft:turtle",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 5
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "sengoku:ningyo",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "sengoku:kamiike_hime",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "minecraft:enderman",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 2
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "minecraft:pufferfish",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:tropical_fish",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 25
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "minecraft:squid",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:glow_squid",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "minecraft:guardian",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "minecraft:turtle",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:dolphin",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 2
+      }
+    ]
+  },
+  "temperature": 0.5
+}

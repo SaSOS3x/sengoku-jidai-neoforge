@@ -1,0 +1,161 @@
+{
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "fog_color": 14998993,
+    "sky_color": 14008232,
+    "water_color": 2732442,
+    "water_fog_color": 1332810,
+    "mood_sound": {
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:cherry_leaves"
+      },
+      "probability": 0.005
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      { 
+        "type": "minecraft:turtle",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 5
+      },
+	  {
+        "type": "minecraft:sniffer",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:enderman",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:vex",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [	  
+	  {
+        "type": "sengoku:kamiike_hime",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+	]
+  },
+  "spawn_costs": {
+    "minecraft:enderman": {
+      "charge": 0.7,
+      "energy_budget": 0.6
+    },
+    "sengoku:ningyo": {
+      "charge": 1,
+      "energy_budget": 0.9
+    },
+    "sengoku:kamiike_hime": {
+      "charge": 1,
+      "energy_budget": 0.9
+    },
+    "sengoku:umi_nyobo": {
+      "charge": 0.7,
+      "energy_budget": 0.5
+    },
+    "minecraft:sniffer": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:vex": {
+      "charge": 1,
+      "energy_budget": 0.9
+    } 
+  },
+  "carvers": {},
+  "features": [
+    [
+	    "shioh:misc/deepslateboulders",
+      "shioh:terrain/end_terrain"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+	  "shioh:terrain/ore_shikkui_big",
+      "minecraft:ore_copper_large"
+    ],
+    [
+      "shioh:terrain/spring_water_end"
+    ],
+    [
+      "minecraft:chorus_plant",
+      "minecraft:glow_lichen",
+	  "minecraft:patch_grass_normal",
+      "shioh:foliage/trees/secondary/trees_pine",
+      "shioh:foliage/grass/grass_end",
+      "shioh:foliage/trees/ryugu/trees_sakura",
+      "minecraft:flower_cherry",
+      "minecraft:trees_flower_forest",
+      "minecraft:patch_tall_grass_2",
+      "shioh:terrain/ryugu_vegetation",
+      "shioh:terrain/coral/patch_ceiling",
+      "shioh:terrain/coral/hanging_coral",
+      "minecraft:lush_caves_ceiling_vegetation",
+      "shioh:foliage/grass/grass_standard",
+      "minecraft:cave_vines",
+      "shioh:terrain/coral/warm_ocean_vegetation",
+	  "minecraft:seagrass_warm",
+      "shioh:foliage/grass/seagrass_end",
+      "minecraft:sea_pickle",
+      "minecraft:seagrass_normal",
+      "minecraft:seagrass_simple",
+      "minecraft:kelp_cold"
+    ],
+    []
+  ]
+}

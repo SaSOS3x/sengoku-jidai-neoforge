@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#minecraft:spawns_red_blue_birds",
+  "spawners": {
+    "type": "minecraft:parrot",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

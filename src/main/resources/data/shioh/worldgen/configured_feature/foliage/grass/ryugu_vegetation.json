@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:air"
+          },
+          "weight": 20
+        },
+        {
+          "data": {
+            "Name": "minecraft:oxeye_daisy"
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "sengoku:mossy_cobblestone_lantern"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "sengoku:mossy_cobblestone_lantern",
+            "Properties": {
+              "lit": "true"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:short_grass"
+          },
+          "weight": 180
+        },
+        {
+          "data": {
+            "Name": "minecraft:tall_grass",
+            "Properties": {
+              "half": "lower"
+            }
+          },
+          "weight": 30
+        },
+        {
+          "weight": 20,
+          "data": {
+            "Name": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

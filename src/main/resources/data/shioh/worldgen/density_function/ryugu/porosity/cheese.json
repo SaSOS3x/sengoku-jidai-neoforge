@@ -1,0 +1,12 @@
+{
+  "type": "interpolated",
+  "argument": {
+    "type": "min",
+    "argument1": {
+      "type": "min",
+      "argument1": "shioh:ryugu/porosity/bubble_small",
+      "argument2": "shioh:ryugu/porosity/bubble_medium"
+    },
+    "argument2": "shioh:ryugu/porosity/bubble_large"
+  }
+}

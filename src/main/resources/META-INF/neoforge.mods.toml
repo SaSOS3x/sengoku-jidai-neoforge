@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = ""
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "qwik (original); NeoForge port: Mamoru"
+description = '''
+NeoForge 1.21.1 port of Sengoku Jidai (Fabric). minecraft but japan lol.
+Port of the Fabric mod by qwik, MIT licensed.
+'''
+
+[[dependencies."${mod_id}"]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "lithostitched"
+type = "required"
+versionRange = "[1.8.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "sengoku.mixins.json"
+
+[[mixins]]
+config = "sengoku.client.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"

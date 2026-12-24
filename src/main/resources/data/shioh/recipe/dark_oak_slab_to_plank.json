@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    { "item": "minecraft:dark_oak_slab" },
+    { "item": "minecraft:dark_oak_slab" }
+  ],
+  "result": { "id": "minecraft:dark_oak_planks", "count": 1 }
+}

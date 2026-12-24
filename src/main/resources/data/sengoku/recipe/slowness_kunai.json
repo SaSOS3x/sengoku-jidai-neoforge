@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "sengoku:kunai"
+    },
+    {
+      "item": "minecraft:allium"
+    }
+  ],
+  "result": {
+    "id": "sengoku:slowness_kunai",
+    "count": 1
+  }
+}

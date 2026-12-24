@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:paper"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "pattern": [
+    "#L ",
+    "L# ",
+    "#L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:rabbit_foot"
+  },
+  "show_notification": true
+}

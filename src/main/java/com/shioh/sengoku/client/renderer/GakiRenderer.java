@@ -1,0 +1,24 @@
+package com.shioh.sengoku.client.renderer;
+
+import com.shioh.sengoku.SengokuNeoForge;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.client.model.ZombieModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+
+@OnlyIn(Dist.CLIENT)
+public class GakiRenderer extends MobRenderer {
+    private static final ResourceLocation TEXTURE = SengokuNeoForge.asId("textures/entity/gaki.png");
+
+    public GakiRenderer(Context context) {
+        super(context, new ZombieModel(context.bakeLayer(ModelLayers.HUSK)), 0.5F);
+    }
+
+    public ResourceLocation getTextureLocation(Entity entity) {
+        return TEXTURE;
+    }
+}

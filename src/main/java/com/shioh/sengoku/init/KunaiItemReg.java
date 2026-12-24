@@ -1,0 +1,72 @@
+package com.shioh.sengoku.init;
+
+import com.shioh.sengoku.SengokuNeoForge;
+import com.shioh.sengoku.item.KunaiItem;
+import com.shioh.sengoku.registry.CreativeTabHelper;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+
+// NeoForge port: legacy kunai items (the original declares this class but never calls
+// registerItems(); ThrowableArrowReg registers the same four ids with the throwable item class).
+// Converted to lazy registration like the rest so it compiles and would work if ever wired alone,
+// but it must NOT be enabled together with ThrowableArrowReg (duplicate ids).
+public final class KunaiItemReg {
+    public static Item KUNAI;
+    public static Item POISON_KUNAI;
+    public static Item WEAKNESS_KUNAI;
+    public static Item SLOWNESS_KUNAI;
+
+    private KunaiItemReg() {
+    }
+
+    public static void registerItems() {
+        SengokuNeoForge.ITEM_REGISTRAR.register("kunai", () -> (KUNAI = new KunaiItem(5.0, new Properties().durability(16))));
+        SengokuNeoForge.ITEM_REGISTRAR.register(
+            "poison_kunai",
+            () -> (POISON_KUNAI = new KunaiItem(
+                5.0,
+                new Properties()
+                    .durability(16)
+                    .component(
+                        DataComponents.POTION_CONTENTS,
+                        new PotionContents(Optional.empty(), Optional.of(5149489), List.of(new MobEffectInstance(MobEffects.POISON, 20, 0)))
+                    )
+            ))
+        );
+        SengokuNeoForge.ITEM_REGISTRAR.register(
+            "weakness_kunai",
+            () -> (WEAKNESS_KUNAI = new KunaiItem(
+                5.0,
+                new Properties()
+                    .durability(16)
+                    .component(
+                        DataComponents.POTION_CONTENTS,
+                        new PotionContents(Optional.empty(), Optional.of(4738376), List.of(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0)))
+                    )
+            ))
+        );
+        SengokuNeoForge.ITEM_REGISTRAR.register(
+            "slowness_kunai",
+            () -> (SLOWNESS_KUNAI = new KunaiItem(
+                5.0,
+                new Properties()
+                    .durability(16)
+                    .component(
+                        DataComponents.POTION_CONTENTS,
+                        new PotionContents(Optional.empty(), Optional.of(5926017), List.of(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0)))
+                    )
+            ))
+        );
+        CreativeTabHelper.register(CreativeModeTabs.COMBAT, event -> CreativeTabAdds.after(
+            event, Items.TRIDENT, KUNAI, POISON_KUNAI, WEAKNESS_KUNAI, SLOWNESS_KUNAI
+        ));
+    }
+}

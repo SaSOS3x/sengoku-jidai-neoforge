@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    { "item": "minecraft:spruce_slab" },
+    { "item": "minecraft:spruce_slab" }
+  ],
+  "result": { "id": "minecraft:spruce_planks", "count": 1 }
+}

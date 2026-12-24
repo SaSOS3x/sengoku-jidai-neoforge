@@ -1,0 +1,43 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.shioh.sengoku.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockEntityRenderersMixin",
+    "BossHealthOverlayAccessor",
+    "ClientPackFinderMixin",
+    "ItemRendererAccessor",
+    "ItemRendererMixin",
+    "ModelBakeryMixin",
+    "WarmWaterRenderingMixin",
+    "FluidRendererMixin",
+    "SpectralArrowSmokeMixin",
+    "EndDragonNoFogMixin",
+    "MistWeatherSkyMixin",
+    "EndDragonDarknessMixin",
+    "EndDragonBossEventMixin",
+    "BlazeSoulFireParticleMixin",
+    "DragonBreathOverlayMixin",
+    "VindicatorRendererMixin",
+    "IllusionerRendererMixin",
+    "BlazeNoFireOverlayMixin",
+    "FireballNoFireOverlayMixin",
+    "ExplosionSmokeParticlesMixin",
+    "PlayerRendererArmorHideMixin",
+    "PlayerRendererArmorLayerMixin",
+    "VindicatorAlwaysShowWeaponMixin",
+    "MistSkyFogMixin",
+    "MistFogDistanceMixin",
+    "MistFogColorMixin",
+    "PlayerBlindnessCombatMixin",
+    "DistantHorizonsMistFogMixin",
+    "IllagerModelBlockPoseMixin",
+    "IllagerModelAccessor",
+    "BlastFurnaceCampfireSmokeMixin",
+    "IllagerModelTwoHandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
