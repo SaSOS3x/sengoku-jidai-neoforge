@@ -1,18 +1,17 @@
 # Patch notes — Sengoku Jidai NeoForge (Round 8, 2026-12-24)
 
-## Round 9 (R8-4, 2026-12-24)
+## Round 11 (2026-12-24): backstab остаётся в `sj_mamoru_addon`
 
-- **Backstab-правила полностью перенесены из `sjw_fixes` в оригинальный мод.**
-  `StealthCritCooldownManager.tryConsume` теперь сам проверяет `isBehindTarget` (body yaw,
-  fallback `getYRot()`), `isInCombatOrAware` и `WeaponBlockGoal.isPoiseBroken`. Для backstab
-  больше не нужен sjw_fixes; временный `sjw_fixes`-миксин можно убрать в R8-5.
-- `SengokuAutoTest`: 27 проверок (добавлены front-reject / behind-accept / aware-reject для
-  оригинального `tryConsume` и прямые проверки `isBehindTarget`). Автотест: см. Round 9 отчёт.
-- Jar L9: SHA-256 `1C4E2639AA6C237A5FFC70AC78F4A4FDA09829C01993F5726B5D29F9D8716332`
-  (496 827 690 байт); ветка `mamoru` (Round 10: `main` = оригинальный baseline `b088f17c`,
-  `mamoru` = baseline + все фиксы `1e04b773`; `mai` — при необходимости Fabric-оригинал).
-- LimbDamage: свои теги `limbdamage:bosses|elites`, `MobLimbHealing` больше не читает
-  `sjw_fixes:*`; см. `DIFFS/limbdamage`.
+- По решению пользователя backstab — фикс логики аддона, а не оригинального мода. Из
+  `sengoku-jidai-neoforge` (`mamoru`) **откачены** изменения `StealthCritCooldownManager`,
+  `MeleeWeaponHitMixin`, `KunaiEntity` (приведены к `main`); backstab body-yaw/inCombat/poise
+  остаётся в `sj_mamoru_addon` (`dev`, `StealthCritCooldownManagerMixin`; пока в
+  `sjw_fixes-0.20.0-patched.jar`).
+- `SengokuAutoTest`: 17 проверок (убраны awareness/backstab-проверки; остались durability,
+  ванильные Kodama/Tanuki, Keneo, attachment save, Umi Bōzu).
+- Jar Round 11: SHA-256 `411973DEF1B38665F4A5E34C9938E506F6F1F7B0755A49F792376C4E57A5B5F8`
+  (496 825 411 байт); автотест 17/17 PASS (`tools/work/autotest-result-round11.txt`).
+- LimbDamage: свои теги `limbdamage:bosses|elites` — без изменений (Round 9).
 
 ## Round 8
 

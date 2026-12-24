@@ -143,8 +143,6 @@ public final class SengokuAutoTest {
         player.removeAllEffects();
 
         runDurability(level);
-        runAwareness(level, player);
-        runBackstabYaw(level, player);
         runKodama(level, player);
         runTanuki(level, player);
         runKeneo(level, player, server);
@@ -170,87 +168,6 @@ public final class SengokuAutoTest {
             check("loot-style iron sword at 75% damage shows ~25% bar (3)", lootWidth == 3, "damage=" + loot.getDamageValue() + " max=" + loot.getMaxDamage() + " width=" + lootWidth);
         } catch (Throwable t) {
             fail("durability", t.toString());
-        }
-    }
-
-    private static void runAwareness(ServerLevel level, ServerPlayer player) {
-        Zombie zombie = null;
-        try {
-            zombie = EntityType.ZOMBIE.create(level);
-            zombie.moveTo(PLATFORM_X + 4.5, PLATFORM_Y, PLATFORM_Z + 0.5, 0.0F, 0.0F);
-            zombie.setPersistenceRequired();
-            level.addFreshEntity(zombie);
-            check("unaware mob is not in combat", !StealthCritCooldownManager.isInCombatOrAware(zombie), "target=" + zombie.getTarget());
-            zombie.setTarget(player);
-            check("mob targeting a player is in combat", StealthCritCooldownManager.isInCombatOrAware(zombie), "");
-            zombie.setTarget(null);
-            zombie.setLastHurtByMob(player);
-            check("mob hurt by a player is in combat", StealthCritCooldownManager.isInCombatOrAware(zombie), "");
-        } catch (Throwable t) {
-            fail("awareness helper", t.toString());
-        } finally {
-            if (zombie != null) {
-                zombie.discard();
-            }
-        }
-    }
-
-    private static void runBackstabYaw(ServerLevel level, ServerPlayer player) {
-        Zombie zombie = null;
-        Vec3 oldPos = player.position();
-        float oldYaw = player.getYRot();
-        float oldHeadYaw = player.getYHeadRot();
-        try {
-            zombie = EntityType.ZOMBIE.create(level);
-            zombie.setNoAi(true);
-            zombie.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z + 0.5);
-            zombie.setYRot(0.0F);
-            zombie.yBodyRot = 0.0F;
-            zombie.setYHeadRot(0.0F);
-            zombie.yHeadRot = 0.0F;
-            level.addFreshEntity(zombie);
-
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z - 0.5);
-            boolean north = StealthCritCooldownManager.isBehindTarget(player, zombie);
-            check("backstab: player north of body yaw 0 is behind", north, "north=" + north);
-
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z + 1.5);
-            boolean south = StealthCritCooldownManager.isBehindTarget(player, zombie);
-            check("backstab: player south (front) of body yaw 0 is not behind", !south, "south=" + south);
-
-            zombie.setYHeadRot(180.0F);
-            zombie.yHeadRot = 180.0F;
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z - 0.5);
-            boolean headTurnedBehind = StealthCritCooldownManager.isBehindTarget(player, zombie);
-            check("backstab uses body yaw, not turned head yaw (behind body => true)", headTurnedBehind, "body=0 head=180 player=north result=" + headTurnedBehind);
-
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z + 1.5);
-            boolean headTurnedFront = StealthCritCooldownManager.isBehindTarget(player, zombie);
-            check("backstab uses body yaw, not turned head yaw (front body => false)", !headTurnedFront, "body=0 head=180 player=south result=" + headTurnedFront);
-
-            // Round 8: the body-yaw/in-combat rules now live in the original mod (no sjw_fixes needed).
-            zombie.setYHeadRot(0.0F);
-            zombie.yHeadRot = 0.0F;
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z + 1.5);
-            boolean frontRejected = !StealthCritCooldownManager.getInstance().tryConsume(player, zombie, 100L);
-            check("original stealth: attack from the front is rejected", frontRejected, "frontRejected=" + frontRejected);
-
-            player.setPos(PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z - 0.5);
-            boolean behindAccepted = StealthCritCooldownManager.getInstance().tryConsume(player, zombie, 100L);
-            check("original stealth: unaware target from behind is accepted", behindAccepted, "behindAccepted=" + behindAccepted);
-
-            zombie.setTarget(player);
-            boolean awareRejected = !StealthCritCooldownManager.getInstance().tryConsume(player, zombie, 100L);
-            check("original stealth: target already in combat is rejected from behind", awareRejected, "awareRejected=" + awareRejected);
-        } catch (Throwable t) {
-            fail("backstab body yaw", t.toString());
-        } finally {
-            if (zombie != null) {
-                zombie.discard();
-            }
-            player.setPos(oldPos.x, oldPos.y, oldPos.z);
-            player.setYRot(oldYaw);
-            player.setYHeadRot(oldHeadYaw);
         }
     }
 

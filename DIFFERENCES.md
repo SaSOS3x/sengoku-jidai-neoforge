@@ -100,39 +100,17 @@
 
 Файл: `src/main/java/com/shioh/sengoku/mixin/IronToolDurabilityMixin.java`.
 
-## 6. Backstab: цель должна быть вне боя; удар в спину — по телу, а не по голове
+## 6. Backstab — остаётся в `sj_mamoru_addon` (в оригинал НЕ входит)
 
-**Оригинал:** `MeleeWeaponHitMixin` (Tanto/one-shot и обычный stealth-крит) и `KunaiEntity`
-проверяли `mob.getTarget() == player || mob.getLastHurtByMob() == player` — только «против
-этого игрока». Если босс вёл бой с напарником, второй игрок всё равно считался невидимым и
-получал криты в спину. Кроме того, `sjw_fixes` (0.20.0) проверял только `getYHeadRot()`,
-поэтому корова/животное с повёрнутой головой могло получить backstab, хотя тело/хитбокс
-смотрели на игрока.
+По решению пользователя (Round 11) backstab — это фикс логики аддона, а не оригинального мода;
+он остаётся в **`sj_mamoru_addon`** (`dev`): `StealthCritCooldownManagerMixin` — body yaw
+(`yBodyRot`) + цель вне боя (`getTarget/getLastHurtByMob/getKillCredit`) + poise. Текущий
+носитель — пропатченный `sjw_fixes-0.20.0-patched.jar` (до переименования в R8-5).
 
-**Наш форк (оригинальный мод):**
-
-- В `StealthCritCooldownManager` добавлен `isInCombatOrAware(Mob)`: цель в бою/замечена, если
-  `getTarget() != null || getLastHurtByMob() != null || getKillCredit() != null` (последнее
-  покрывает последнего игрока-атакующего в 1.21.1; публичного `getLastHurtByPlayer()` нет).
-- `MeleeWeaponHitMixin` (оба места: Tanto-путь и обычный stealth) и `KunaiEntity` используют
-  этот helper вместо сравнения только с текущим игроком. Теперь backstab невозможен, пока
-  цель вообще в бою (в том числе с союзником), и после первого полученного удара.
-
-**Наш форк (Round 9 / R8-4 — перенесено из sjw_fixes в оригинальный мод):**
-`StealthCritCooldownManager.tryConsume` теперь сам проверяет:
-
-- `isBehindTarget(attacker, target)` — направление по **body yaw** (`Mob.yBodyRot`, fallback
-  `getYRot()`), а не `getYHeadRot()`;
-- `isInCombatOrAware(mob)` и `WeaponBlockGoal.isPoiseBroken(mob)` — цель в бою / со сломанной
-  стойкой не получает stealth-крит.
-
- Поэтому backstab-правила работают **без sjw_fixes**; пропатченный `sjw_fixes`-миксин
-`sjw$onlyFromBehind` (body yaw + inCombat) до R8-5 остаётся временно и дублирует те же
-проверки. После R8-5 его надо убрать из аддона. `SengokuAutoTest` проверяет напрямую
-`StealthCritCooldownManager.isBehindTarget` и `tryConsume` (front/behind/aware) — 27 проверок.
-
-Файлы: `system/StealthCritCooldownManager.java`, `mixin/MeleeWeaponHitMixin.java`,
-`entity/KunaiEntity.java`.
+В `sengoku-jidai-neoforge` эти изменения **откачены до `main`**:
+`StealthCritCooldownManager`, `MeleeWeaponHitMixin`, `KunaiEntity` не содержат нашей
+awareness/body-yaw логики. `SengokuAutoTest` больше не проверяет backstab: 17 проверок
+(durability, ванильные Kodama/Tanuki, Keneo, attachment save, Umi Bōzu).
 
 ## 7. Сон/респавн: вложение сохраняется, ошибка `Failed to serialize data attachment null` ушла
 
@@ -158,21 +136,21 @@ production-режиме (NeoForge 21.1.268) тип не получал ключ 
 платформу на y=200 в обычном мире (не superflat — структуры/деревья не мешают), отключает
 вмешательство мобов, прогоняет проверки и пишет `sengoku-autotest-report.txt`.
 
-## Итог: файлы, изменённые в оригинальном форке
+## Итог: файлы, изменённые в оригинальном форке (mamoru относительно main)
 
 1. `SengokuNeoForge.java` (регистрация вложений)
 2. `util/ModAttachments.java` (DeferredRegister)
 3. `entity/UmiBozuEntity.java` (призванный днём босс)
-4. `entity/KunaiEntity.java` (awareness helper)
-5. `system/StealthCritCooldownManager.java` (isInCombatOrAware)
-6. `mixin/MeleeWeaponHitMixin.java` (awareness helper)
-7. `mixin/MobInvisibilityTargetMixin.java` (alert only for real target)
-8. `mixin/IronToolDurabilityMixin.java` (IItemExtension boost)
-9. `mixin/KeneoPiglinPickupMixin.java` (новый; Keneo подбирает только золотые слитки)
-10. `resources/sengoku.mixins.json` (+1 новый миксин; Tanuki/Kodama убраны в Round 8)
-11. `autotest/SengokuAutoTest.java` (новый, тестовый хук; 24 проверки, включая ванильные Tanuki/Kodama)
-12. `autotest/SengokuStructureAutoTest.java` (новый, /locate-тест структур: ow/nether/end)
-13. `resources/sengoku_structure_locate_manifest.json` (ожидаемые структуры)
-14. `tools/build_structure_manifest.py`, `tools/test_structure_locate.py` (вне jar; генератор и RCON-тест)
+4. `mixin/MobInvisibilityTargetMixin.java` (alert only for real target)
+5. `mixin/IronToolDurabilityMixin.java` (IItemExtension boost)
+6. `mixin/KeneoPiglinPickupMixin.java` (новый; Keneo подбирает только золотые слитки)
+7. `resources/sengoku.mixins.json` (+1 новый миксин; Tanuki/Kodama убраны в Round 8)
+8. `autotest/SengokuAutoTest.java` (новый, тестовый хук; 17 проверок)
+9. `autotest/SengokuStructureAutoTest.java` (новый, /locate-тест структур: ow/nether/end)
+10. `resources/sengoku_structure_locate_manifest.json` (ожидаемые структуры)
+11. `DIFFERENCES.md`, `PATCH_NOTES.md`, `README.md`, `README.ru.md` (docs в mamoru)
+12. Вне jar: `tools/build_structure_manifest.py`, `tools/test_structure_locate.py` (в workspace)
 
-Примечание: `TanukiPandaHurtByTargetGoalMixin.java` и `KodamaAllayHurtMixin.java` удалены в Round 8.
+Backstab (`StealthCritCooldownManager`, `MeleeWeaponHitMixin`, `KunaiEntity`) **не входит** в
+изменения sengoku — остаётся в `sj_mamoru_addon` (`dev`). Файлы `Tanuki...`, `Kodama...` удалены
+в Round 8; `KeneoPiglinPickupMixin` — единственный новый миксин sengoku.
