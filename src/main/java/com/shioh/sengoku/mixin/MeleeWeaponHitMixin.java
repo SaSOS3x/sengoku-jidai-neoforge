@@ -236,7 +236,7 @@ public class MeleeWeaponHitMixin {
                                     boolean mobHasDetected = false;
                                     if (self instanceof Mob && playerAttacker != null) {
                                         Mob mobCheck = (Mob)self;
-                                        mobHasDetected = mobCheck.getTarget() == playerAttacker || mobCheck.getLastHurtByMob() == playerAttacker;
+                                        mobHasDetected = StealthCritCooldownManager.isInCombatOrAware(mobCheck);
                                     }
 
                                     if (!noisyBefore && !mobHasDetected) {
@@ -326,7 +326,7 @@ public class MeleeWeaponHitMixin {
                     if (playerAttacker != null && self instanceof Mob && attacker instanceof LivingEntity) {
                         Mob mobTarget = (Mob)self;
                         boolean noisy = playerWasNoisyBeforeAttack;
-                        boolean hasDetected = mobTarget.getTarget() == playerAttacker || mobTarget.getLastHurtByMob() == playerAttacker;
+                        boolean hasDetected = StealthCritCooldownManager.isInCombatOrAware(mobTarget);
                         if (!mobWeaponGuarding && !noisy && !hasDetected) {
                             boolean allowed = StealthCritCooldownManager.getInstance().tryConsume(playerAttacker, mobTarget, 200L);
                             if (allowed) {

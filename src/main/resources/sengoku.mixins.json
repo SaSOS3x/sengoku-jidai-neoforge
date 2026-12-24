@@ -95,6 +95,7 @@
     "PigBehaviorMixin",
     "AxolotlBehaviorMixin",
     "IronToolDurabilityMixin",
+    "KeneoPiglinPickupMixin",
     "SnowLayerGrassPreservationMixin",
     "ParrotSpawnVariantMixin",
     "WolfMixin",

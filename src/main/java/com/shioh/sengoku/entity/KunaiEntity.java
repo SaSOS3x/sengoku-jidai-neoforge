@@ -28,167 +28,168 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class KunaiEntity extends AbstractArrow {
-   private ItemStack kunaiItem;
-   private double baseDamage = 3.0;
-   private int knockback = 0;
+    private ItemStack kunaiItem;
+    private double baseDamage = 3.0;
+    private int knockback = 0;
 
-   public KunaiEntity(EntityType<? extends KunaiEntity> entityType, Level level) {
-      super(entityType, level);
-      this.kunaiItem = new ItemStack(ThrowableArrowReg.POISON_KUNAI);
-   }
+    public KunaiEntity(EntityType<? extends KunaiEntity> entityType, Level level) {
+        super(entityType, level);
+        this.kunaiItem = new ItemStack(ThrowableArrowReg.POISON_KUNAI);
+    }
 
-   public KunaiEntity(Level level, LivingEntity shooter, ItemStack stack) {
-      super(ModEntities.KUNAI, shooter, level, stack, null);
-      this.kunaiItem = stack.copy();
-      this.baseDamage = 3.0;
-   }
+    public KunaiEntity(Level level, LivingEntity shooter, ItemStack stack) {
+        super(ModEntities.KUNAI, shooter, level, stack, null);
+        this.kunaiItem = stack.copy();
+        this.baseDamage = 3.0;
+    }
 
-   public KunaiEntity(Level level, double x, double y, double z, ItemStack stack) {
-      super(ModEntities.KUNAI, x, y, z, level, stack, null);
-      this.kunaiItem = stack.copy();
-   }
+    public KunaiEntity(Level level, double x, double y, double z, ItemStack stack) {
+        super(ModEntities.KUNAI, x, y, z, level, stack, null);
+        this.kunaiItem = stack.copy();
+    }
 
-   protected void defineSynchedData(Builder builder) {
-      super.defineSynchedData(builder);
-   }
+    protected void defineSynchedData(Builder builder) {
+        super.defineSynchedData(builder);
+    }
 
-   public void tick() {
-      super.tick();
-      if (!this.inGround) {
-         Vec3 motion = this.getDeltaMovement();
-         if (motion.lengthSqr() > 1.0E-4) {
-            double horizontalDistance = motion.horizontalDistance();
-            this.setYRot((float)(Math.atan2(motion.x, motion.z) * (180.0 / Math.PI)));
-            this.setXRot((float)(Math.atan2(motion.y, horizontalDistance) * (180.0 / Math.PI)));
-            this.yRotO = this.getYRot();
-            this.xRotO = this.getXRot();
-         }
-      }
+    public void tick() {
+        super.tick();
+        if (!this.inGround) {
+            Vec3 motion = this.getDeltaMovement();
+            if (motion.lengthSqr() > 1.0E-4) {
+                double horizontalDistance = motion.horizontalDistance();
+                this.setYRot((float)(Math.atan2(motion.x, motion.z) * (180.0 / Math.PI)));
+                this.setXRot((float)(Math.atan2(motion.y, horizontalDistance) * (180.0 / Math.PI)));
+                this.yRotO = this.getYRot();
+                this.xRotO = this.getXRot();
+            }
+        }
 
-      if (this.inGround && this.tickCount > 1200) {
-         this.discard();
-      }
-   }
+        if (this.inGround && this.tickCount > 1200) {
+            this.discard();
+        }
+    }
 
-   protected void onHitEntity(EntityHitResult result) {
-      Entity entity = result.getEntity();
-      Entity owner = this.getOwner();
-      float velocity = (float)this.getDeltaMovement().length();
-      float damage = Math.max(1.0F, (float)Math.ceil(velocity * this.baseDamage));
-      if (owner instanceof Player player && entity instanceof Mob mob) {
-         boolean noisy = false;
-
-         try {
-            noisy = PlayerNoiseTracker.getInstance().isNoisy(player);
-         } catch (Throwable var13) {
-         }
-
-         boolean hasDetected = mob.getTarget() == player || mob.getLastHurtByMob() == player;
-         if (!noisy && !hasDetected) {
-            boolean allowed = true;
+    protected void onHitEntity(EntityHitResult result) {
+        Entity entity = result.getEntity();
+        Entity owner = this.getOwner();
+        float velocity = (float)this.getDeltaMovement().length();
+        float damage = Math.max(1.0F, (float)Math.ceil(velocity * this.baseDamage));
+        if (owner instanceof Player player && entity instanceof Mob mob) {
+            boolean noisy = false;
 
             try {
-               allowed = StealthCritCooldownManager.getInstance().tryConsume(player, (LivingEntity)entity, 200L);
-            } catch (Throwable var12) {
+                noisy = PlayerNoiseTracker.getInstance().isNoisy(player);
+            } catch (Throwable var13) {
             }
 
-            if (allowed) {
-               damage *= 2.0F;
+            boolean hasDetected = StealthCritCooldownManager.isInCombatOrAware(mob);
+            if (!noisy && !hasDetected) {
+                boolean allowed = true;
+
+                try {
+                    allowed = StealthCritCooldownManager.getInstance().tryConsume(player, (LivingEntity)entity, 200L);
+                } catch (Throwable var12) {
+                }
+
+                if (allowed) {
+                    damage *= 2.0F;
+                }
             }
-         }
-      }
+        }
 
-      DamageSource damageSource = this.damageSources().arrow(this, (Entity)(owner != null ? owner : this));
-      if (entity.hurt(damageSource, damage)) {
-         if (entity.getType() == EntityType.ENDERMAN) {
-            return;
-         }
-
-         if (entity instanceof LivingEntity livingEntity) {
-            if (this.knockback > 0) {
-               Vec3 kb = this.getDeltaMovement().multiply(1.0, 0.0, 1.0).normalize().scale(this.knockback * 0.6);
-               if (kb.lengthSqr() > 0.0) {
-                  livingEntity.push(kb.x, 0.1, kb.z);
-               }
-            }
-
-            if (this.kunaiItem != null && !this.kunaiItem.isEmpty() && this.kunaiItem.has(DataComponents.POTION_CONTENTS)) {
-               PotionContents contents = (PotionContents)this.kunaiItem.get(DataComponents.POTION_CONTENTS);
-               if (contents != null && !contents.equals(PotionContents.EMPTY)) {
-                  for (MobEffectInstance effect : contents.getAllEffects()) {
-                     livingEntity.addEffect(
-                        new MobEffectInstance(effect.getEffect(), effect.getDuration(), effect.getAmplifier(), effect.isAmbient(), effect.isVisible()), owner
-                     );
-                  }
-               }
+        DamageSource damageSource = this.damageSources().arrow(this, (Entity)(owner != null ? owner : this));
+        if (entity.hurt(damageSource, damage)) {
+            if (entity.getType() == EntityType.ENDERMAN) {
+                return;
             }
 
-            if (!this.level().isClientSide && owner instanceof LivingEntity) {
-               EnchantmentHelper.doPostAttackEffects((ServerLevel)this.level(), livingEntity, damageSource);
+            if (entity instanceof LivingEntity livingEntity) {
+                if (this.knockback > 0) {
+                    Vec3 kb = this.getDeltaMovement().multiply(1.0, 0.0, 1.0).normalize().scale(this.knockback * 0.6);
+                    if (kb.lengthSqr() > 0.0) {
+                        livingEntity.push(kb.x, 0.1, kb.z);
+                    }
+                }
+
+                if (this.kunaiItem != null && !this.kunaiItem.isEmpty() && this.kunaiItem.has(DataComponents.POTION_CONTENTS)) {
+                    PotionContents contents = (PotionContents)this.kunaiItem.get(DataComponents.POTION_CONTENTS);
+                    if (contents != null && !contents.equals(PotionContents.EMPTY)) {
+                        for (MobEffectInstance effect : contents.getAllEffects()) {
+                            livingEntity.addEffect(
+                                new MobEffectInstance(effect.getEffect(), effect.getDuration(), effect.getAmplifier(), effect.isAmbient(), effect.isVisible()),
+                                owner
+                            );
+                        }
+                    }
+                }
+
+                if (!this.level().isClientSide && owner instanceof LivingEntity) {
+                    EnchantmentHelper.doPostAttackEffects((ServerLevel)this.level(), livingEntity, damageSource);
+                }
+
+                this.doPostHurtEffects(livingEntity);
             }
 
-            this.doPostHurtEffects(livingEntity);
-         }
+            if (!this.level().isClientSide) {
+                this.pickup = owner instanceof Player ? Pickup.ALLOWED : Pickup.DISALLOWED;
+                this.playSound(SoundEvents.ARROW_HIT, 1.0F, 1.2F);
+            }
+        }
+    }
 
-         if (!this.level().isClientSide) {
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        if (!this.level().isClientSide) {
+            Entity owner = this.getOwner();
             this.pickup = owner instanceof Player ? Pickup.ALLOWED : Pickup.DISALLOWED;
-            this.playSound(SoundEvents.ARROW_HIT, 1.0F, 1.2F);
-         }
-      }
-   }
+        }
 
-   protected void onHitBlock(BlockHitResult result) {
-      super.onHitBlock(result);
-      if (!this.level().isClientSide) {
-         Entity owner = this.getOwner();
-         this.pickup = owner instanceof Player ? Pickup.ALLOWED : Pickup.DISALLOWED;
-      }
+        this.playSound(SoundEvents.ARROW_HIT, 1.0F, 1.0F);
+    }
 
-      this.playSound(SoundEvents.ARROW_HIT, 1.0F, 1.0F);
-   }
+    private ItemStack safeKunaiItem() {
+        return this.kunaiItem != null && !this.kunaiItem.isEmpty() ? this.kunaiItem : new ItemStack(ThrowableArrowReg.POISON_KUNAI);
+    }
 
-   private ItemStack safeKunaiItem() {
-      return this.kunaiItem != null && !this.kunaiItem.isEmpty() ? this.kunaiItem : new ItemStack(ThrowableArrowReg.POISON_KUNAI);
-   }
+    protected ItemStack getDefaultPickupItem() {
+        return this.safeKunaiItem().copy();
+    }
 
-   protected ItemStack getDefaultPickupItem() {
-      return this.safeKunaiItem().copy();
-   }
+    public ItemStack getWeaponItem() {
+        return this.safeKunaiItem().copy();
+    }
 
-   public ItemStack getWeaponItem() {
-      return this.safeKunaiItem().copy();
-   }
+    protected SoundEvent getDefaultHitGroundSoundEvent() {
+        return SoundEvents.ARROW_HIT;
+    }
 
-   protected SoundEvent getDefaultHitGroundSoundEvent() {
-      return SoundEvents.ARROW_HIT;
-   }
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("KunaiItem", 10)) {
+            this.kunaiItem = ItemStack.parseOptional(this.registryAccess(), tag.getCompound("KunaiItem"));
+        }
 
-   public void readAdditionalSaveData(CompoundTag tag) {
-      super.readAdditionalSaveData(tag);
-      if (tag.contains("KunaiItem", 10)) {
-         this.kunaiItem = ItemStack.parseOptional(this.registryAccess(), tag.getCompound("KunaiItem"));
-      }
+        if (tag.contains("kunai_damage")) {
+            this.baseDamage = tag.getDouble("kunai_damage");
+        }
+    }
 
-      if (tag.contains("kunai_damage")) {
-         this.baseDamage = tag.getDouble("kunai_damage");
-      }
-   }
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.put("KunaiItem", this.safeKunaiItem().save(this.registryAccess()));
+        tag.putDouble("kunai_damage", this.baseDamage);
+    }
 
-   public void addAdditionalSaveData(CompoundTag tag) {
-      super.addAdditionalSaveData(tag);
-      tag.put("KunaiItem", this.safeKunaiItem().save(this.registryAccess()));
-      tag.putDouble("kunai_damage", this.baseDamage);
-   }
+    public void setBaseDamage(double damage) {
+        this.baseDamage = damage;
+    }
 
-   public void setBaseDamage(double damage) {
-      this.baseDamage = damage;
-   }
+    public double getBaseDamage() {
+        return this.baseDamage;
+    }
 
-   public double getBaseDamage() {
-      return this.baseDamage;
-   }
-
-   public void setKnockback(int knockback) {
-      this.knockback = knockback;
-   }
+    public void setKnockback(int knockback) {
+        this.knockback = knockback;
+    }
 }

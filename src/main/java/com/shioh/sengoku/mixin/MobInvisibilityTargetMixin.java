@@ -236,6 +236,20 @@ public abstract class MobInvisibilityTargetMixin {
     private void sengoku$spawnAlertParticle(LivingEntity target, CallbackInfo ci) {
         Mob self = (Mob)(Object)this;
         String tag = "sengoku_alert_shown";
+        if (target != null) {
+            try {
+                // Only alert when the mob actually ended up targeting this entity. Brain-based mobs keep
+                // their target in brain memory: e.g. Keneo (Piglin) is a Monster whose getTarget() reads
+                // ATTACK_TARGET from its brain, while Mob.setTarget(...) only writes the legacy target
+                // field. A neutral piglin that got setTarget(nearestPlayer) (this mixin's own proximity
+                // auto-target or anything else) is still not hostile, so it must not play enemy_alert.
+                if (self.getTarget() != target) {
+                    return;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
         if (target == null) {
             self.removeTag(tag);
 
