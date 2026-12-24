@@ -38,8 +38,9 @@ the pack.
 ## Notes
 
 - The `mamoru` branch currently carries the NeoForge fixes (Umi Bōzu, Keneo, iron durability,
-  backstab/awareness, attachment persistence, structure `/locate` self-tests, etc.).
+  attachment persistence, structure `/locate` self-tests, etc.).
   See `DIFFERENCES.md` and `PATCH_NOTES.md` on that branch.
+- Backstab/stealth fixes are addon logic and live in `sj_mamoru_addon` (`dev`), not in this mod.
 - The original design, assets, datapacks and world generation belong to the upstream
   **Sengoku Jidai** project; see `LICENSE` and the upstream repository for licensing/credits.
 - The `mamoru` branch also contains an inert test hook (`SengokuAutoTest` / `SengokuStructureAutoTest`);
