@@ -20,6 +20,11 @@
 спавн (`NATURAL`, `UmiBozuSpawner`) сохраняет оригинальный цикл день/ночь. Creative/spectator
 по-прежнему игнорируются (как в оригинале).
 
+**Автотест (Round 13):** `DetectPlayerGoal` выставляет цель не мгновенно после
+`addFreshEntity` (в замере — к ~70-му серверному тику), поэтому `SengokuAutoTest` ждёт 160 тиков
+вместо 80; перед призывом Umi дополнительно удаляются stray `ItemEntity` в радиусе ±64 (иначе
+`OfferingDistractGoal` сбрасывает цель).
+
 Файл: `src/main/java/com/shioh/sengoku/entity/UmiBozuEntity.java`.
 
 ## 2–3. Tanuki (Panda) и Kodama (Allay): возвращено ванильное поведение (Round 8)

@@ -96,7 +96,9 @@ public final class SengokuAutoTest {
         }
         if (umi != null) {
             umiTicks++;
-            if (umiTicks < 80) {
+            // Umi's DetectPlayerGoal may start a few dozen ticks after the entity is added (chunk/entity
+            // ticking start-up); 80 ticks was borderline and flaked, 160 is a safe margin.
+            if (umiTicks < 160) {
                 return;
             }
             try {
@@ -134,7 +136,9 @@ public final class SengokuAutoTest {
             mob.discard();
         }
         // A stray item entity would trigger UmiBozu's OfferingDistractGoal and clear its target.
-        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(PLATFORM_X - 48, PLATFORM_Y - 8, PLATFORM_Z - 48, PLATFORM_X + 48, PLATFORM_Y + 24, PLATFORM_Z + 48))) {
+        // Use a 64 block box: UmiBozu scans its own bounding box inflated by 48 (a bit wider than the
+        // old +/-48 box), so an item just outside it could still distract the boss.
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(PLATFORM_X - 64, PLATFORM_Y - 16, PLATFORM_Z - 64, PLATFORM_X + 64, PLATFORM_Y + 24, PLATFORM_Z + 64))) {
             item.discard();
         }
         player.teleportTo(level, PLATFORM_X + 0.5, PLATFORM_Y, PLATFORM_Z + 0.5, 0.0F, 0.0F);
@@ -298,6 +302,10 @@ public final class SengokuAutoTest {
                 return;
             }
             UmiBozuEntity entity = (UmiBozuEntity) type.create(level);
+            // Drop any stray items right before the summon as well (a long run may have spawned some).
+            for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(PLATFORM_X - 64, PLATFORM_Y - 16, PLATFORM_Z - 64, PLATFORM_X + 64, PLATFORM_Y + 24, PLATFORM_Z + 64))) {
+                item.discard();
+            }
             entity.moveTo(PLATFORM_X + 4.5, PLATFORM_Y, PLATFORM_Z + 0.5, 180.0F, 0.0F);
             entity.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.COMMAND, null);
             level.addFreshEntity(entity);

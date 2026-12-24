@@ -1,5 +1,19 @@
 # Patch notes — Sengoku Jidai NeoForge (Round 8, 2026-12-24)
 
+## Round 13 (2026-12-25): стабильность автотеста Umi Bōzu
+
+- Только `SengokuAutoTest` (инертный тестовый хук; без `-Dsengoku.autotest=1` не работает).
+  Игровой код не менялся относительно Round 11.
+- Причина флейка: `UmiBozu.DetectPlayerGoal` начинает выставлять цель не сразу после
+  `addFreshEntity` — в замере цель появлялась к ~70-му серверному тику (t=10..60 `target=null`,
+  t=70 `target=ServerPlayer`), а тест ждал ровно 80. Увеличена выдержка до **160 тиков**;
+  очистка stray ItemEntity расширена до ±64 блоков и повторяется прямо перед призывом Umi
+  (чтобы `OfferingDistractGoal` не сбрасывал цель).
+- Jar Round 13: SHA-256 `86D1F97610497E487693AFB3FE8A4F785E2A9EC66BD0610249715960F391AA07`
+  (496 864 239 байт); автотест 17/17 PASS на `sj_mamoru_addon-0.21.0.jar` + `sjw_client-0.9.0.jar`
+  (`tools/work/autotest-result-round13.txt`).
+- `main` sengoku не менялся; `mamoru` — только этот тестовый коммит поверх Round 11.
+
 ## Round 11 (2026-12-24): backstab остаётся в `sj_mamoru_addon`
 
 - По решению пользователя backstab — фикс логики аддона, а не оригинального мода. Из
@@ -9,7 +23,7 @@
   `sjw_fixes-0.20.0-patched.jar`).
 - `SengokuAutoTest`: 17 проверок (убраны awareness/backstab-проверки; остались durability,
   ванильные Kodama/Tanuki, Keneo, attachment save, Umi Bōzu).
-- Jar Round 11: SHA-256 `411973DEF1B38665F4A5E34C9938E506F6F1F7B0755A49F792376C4E57A5B5F8`
+- Jar Round 11 (исторический): SHA-256 `411973DEF1B38665F4A5E34C9938E506F6F1F7B0755A49F792376C4E57A5B5F8`
   (496 825 411 байт); автотест 17/17 PASS (`tools/work/autotest-result-round11.txt`).
 - LimbDamage: свои теги `limbdamage:bosses|elites` — без изменений (Round 9).
 
