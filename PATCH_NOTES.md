@@ -9,7 +9,8 @@
 - `SengokuAutoTest`: 27 проверок (добавлены front-reject / behind-accept / aware-reject для
   оригинального `tryConsume` и прямые проверки `isBehindTarget`). Автотест: см. Round 9 отчёт.
 - Jar L9: SHA-256 `1C4E2639AA6C237A5FFC70AC78F4A4FDA09829C01993F5726B5D29F9D8716332`
-  (496 827 690 байт); ветка `mamoru` (main — дубль Round 8, mai — оригинал).
+  (496 827 690 байт); ветка `mamoru` (Round 10: `main` = оригинальный baseline `b088f17c`,
+  `mamoru` = baseline + все фиксы `1e04b773`; `mai` — при необходимости Fabric-оригинал).
 - LimbDamage: свои теги `limbdamage:bosses|elites`, `MobLimbHealing` больше не читает
   `sjw_fixes:*`; см. `DIFFS/limbdamage`.
 
@@ -30,6 +31,15 @@
   `5F0E67515429FD7FAC00B4F036D042321F4DFB8A5524805E0B3CA0C2F3F48E61`.
 - **Тесты:** `tools/work/autotest-round8-run*.txt`, `tools/work/structure-locate-singleplayer-report-round8.txt`,
   `tools/work/structure-locate-server-report.txt`.
+
+## Round 10 (структура репозитория, README)
+
+- `main` восстановлен как **оригинальный baseline** (`b088f17c`): убраны все наши фиксы,
+  `autotest`-классы, manifest, `DIFFERENCES.md`/`PATCH_NOTES.md`; в `main` только оригинальный
+  порт + `README.md` (English) / `README.ru.md` (Русский). `mamoru` (`1e04b773`) — baseline +
+  все фиксы Round 7–9 (включая docs и тестовые хуки). `git diff -w main..mamoru` — наш патч.
+- README добавлены в `main` и `mamoru` sengoku; README заменены в `main` (и `dev`) у limbdamage,
+  sj_mamoru_addon, sjw_skills.
 
 ## Round 7 (сохранено; Kodama/Tanuki отменены)
 
